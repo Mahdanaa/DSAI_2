@@ -8,6 +8,7 @@ import { Login } from './components/Login';
 import { Register } from './components/Register';
 import AdminDashboard from './components/AdminDashboard';
 import { PublicMenu } from './components/PublicMenu';
+import { CartProvider } from './contexts/cartcontext';
 
 export default function App() {
   const [authView, setAuthView] = useState<'login' | 'register'>('login');
@@ -16,39 +17,42 @@ export default function App() {
     <AuthProvider>
       <LanguageProvider>
         <MenuProvider>
-          <Routes>
-            {/* Public Menu Route - Initial Display */}
-            <Route path="/public" element={<PublicMenu />} />
+          {/* PERBAIKAN: CartProvider dipasang di sini membungkus Routes */}
+          <CartProvider>
+            <Routes>
+              {/* Public Menu Route - Initial Display */}
+              <Route path="/public" element={<PublicMenu />} />
 
-            {/* Auth Routes - Login & Register Page */}
-            <Route
-              path="/login"
-              element={
-                authView === 'login' ? (
-                  <Login onSwitchToRegister={() => setAuthView('register')} />
-                ) : (
-                  <Register onSwitchToLogin={() => setAuthView('login')} />
-                )
-              }
-            />
-            <Route path="/register" element={<Register onSwitchToLogin={() => setAuthView('login')} />} />
+              {/* Auth Routes - Login & Register Page */}
+              <Route
+                path="/login"
+                element={
+                  authView === 'login' ? (
+                    <Login onSwitchToRegister={() => setAuthView('register')} />
+                  ) : (
+                    <Register onSwitchToLogin={() => setAuthView('login')} />
+                  )
+                }
+              />
+              <Route path="/register" element={<Register onSwitchToLogin={() => setAuthView('login')} />} />
 
-            {/* Protected Admin Routes */}
-            <Route
-              path="/admin"
-              element={
-                <ProtectedRoute>
-                  <AdminDashboard />
-                </ProtectedRoute>
-              }
-            />
+              {/* Protected Admin Routes */}
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute>
+                    <AdminDashboard />
+                  </ProtectedRoute>
+                }
+              />
 
-            {/* Default route - redirect to public menu */}
-            <Route path="/" element={<Navigate to="/public" replace />} />
+              {/* Default route - redirect to public menu */}
+              <Route path="/" element={<Navigate to="/public" replace />} />
 
-            {/* Catch all - redirect to public menu */}
-            <Route path="*" element={<Navigate to="/public" replace />} />
-          </Routes>
+              {/* Catch all - redirect to public menu */}
+              <Route path="*" element={<Navigate to="/public" replace />} />
+            </Routes>
+          </CartProvider>
         </MenuProvider>
       </LanguageProvider>
     </AuthProvider>

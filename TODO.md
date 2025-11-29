@@ -1,0 +1,4 @@
+- [x] Hide the header when showCart is true to overlay it with the cart display
+- [x] Increase the size of the trash icon from size-4 to size-5
+- [x] Increase the size of the plus and minus icons from size-3 to size-5
+- [ ] Test the changes
